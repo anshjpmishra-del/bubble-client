@@ -1,0 +1,11 @@
+id = "bubble_client"
+name = "Bubble Client"
+version = "0.1.0"
+description = "A free, open-source, Wurst-style hacked client for Minecraft: Java Edition 26.3 on Sunrise. Core, . commands, keybinds, HUD and first hacks."
+authors = ["Bubble Client contributors"]
+license = "GPL-3.0-only"
+side = "client"
+
+[native]
+game = "26.3"
+sunrise = "94256510f74e6843754e0a93fd9e4da7e45b1056"
