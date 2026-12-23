@@ -1,0 +1,8 @@
+{
+  "bubble_client.key.category": "Bubble Client",
+  "bubble_client.key.auto_sprint": "Toggle AutoSprint",
+  "bubble_client.key.timer": "Toggle Timer",
+  "bubble_client.key.no_fog": "Toggle NoFog",
+  "bubble_client.key.no_fire_overlay": "Toggle NoFireOverlay",
+  "bubble_client.key.no_background": "Toggle NoBackground"
+}
