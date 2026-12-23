@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "bubble_client.smod.b64"
+      - "bubble_client.smod.b64*"
       - ".github/workflows/pack-smod.yml"
 
 permissions:
@@ -19,11 +19,14 @@ jobs:
       - name: Decode the mod package
         run: |
           set -e
-          if [ ! -f bubble_client.smod.b64 ]; then echo "no base64 file yet"; exit 0; fi
-          tr -d '\r\n\t ' < bubble_client.smod.b64 | base64 -d > bubble_client.smod
+          rm -f /tmp/all.b64
+          if [ -f bubble_client.smod.b64 ]; then cat bubble_client.smod.b64 >> /tmp/all.b64; fi
+          for f in $(ls bubble_client.smod.b64.part* 2>/dev/null | sort -V); do cat "$f" >> /tmp/all.b64; done
+          if [ ! -s /tmp/all.b64 ]; then echo "no base64 yet"; exit 0; fi
+          wc -c /tmp/all.b64
+          tr -d '\r\n\t ' < /tmp/all.b64 | base64 -d > bubble_client.smod
           ls -l bubble_client.smod
-          file bubble_client.smod || true
-          python3 -c "import zipfile;z=zipfile.ZipFile('bubble_client.smod');print(z.namelist())"
+          python3 -c "import zipfile;z=zipfile.ZipFile('bubble_client.smod');print(z.namelist());print(z.testzip())"
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
